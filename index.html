@@ -4644,6 +4644,8 @@ body.import-dialog-open{overflow:hidden;}
 <summary><span class="section-icon">05</span><span class="section-summary-text"><strong>UPI payment QR</strong><small>Payment details, QR appearance and payment note</small></span><span aria-hidden="true" class="section-chevron">⌄</span></summary>
 <div class="section-content preview-settings-content">
 <div class="field toggle-field"><input id="enableUpiQr" type="checkbox"/><label for="enableUpiQr">Show UPI payment QR on bills</label></div>
+<div class="field"><label for="upiPayloadMode">QR mode</label><select id="upiPayloadMode"><option value="generated">Dynamic QR — use existing settings</option><option value="custom">Single QR Content — same QR on every bill</option></select><small class="settings-note">Dynamic QR uses the existing UPI fields and can change for each student or bill. Single QR Content prints the same manually entered QR content on every bill.</small></div>
+<div id="upiGeneratedSettings">
 <div class="field"><label for="upiIdInput">UPI ID (VPA)</label><input id="upiIdInput" type="text" maxlength="100" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="schoolfees@okaxis" aria-describedby="upiVpaHint"/><small id="upiVpaHint" class="settings-note" aria-live="polite">Example format: schoolfees@okaxis. Enter the school's bank-verified UPI ID.</small></div>
 <div class="field"><label for="upiPayeeInput">Payee name</label><input id="upiPayeeInput" type="text" maxlength="80" autocomplete="organization" placeholder="School name"/></div>
 <div class="settings-subheading">QR appearance</div>
@@ -4666,7 +4668,9 @@ body.import-dialog-open{overflow:hidden;}
 <div class="field toggle-field"><input checked id="upiIncludeMonth" type="checkbox"/><label for="upiIncludeMonth">Include billing month in payment note</label></div>
 <small class="settings-note">The amount, payee name and bill reference can be included or omitted from the UPI payment request. Scanning does not confirm that payment was received. Verify the UPI ID with the receiving bank before publishing bills.</small>
 </div>
-</details><details class="control-section" id="school-section">
+<div id="upiCustomSettings" hidden>
+<div class="field"><label for="upiCustomContent">Single QR Content</label><textarea id="upiCustomContent" rows="5" maxlength="3000" spellcheck="false" autocapitalize="off" placeholder="upi://pay?pa=example@bank&amp;pn=School&amp;cu=INR"></textarea><small class="settings-note">Enter the complete QR content once. This exact same content is used for every bill. It can be a UPI payment URI, URL or plain text; student details, bill amount and other dynamic fields are not appended.</small></div>
+</div><details class="control-section" id="school-section">
 <summary>
 <span class="section-icon">03</span>
 <span class="section-summary-text"><strong>School details</strong><small>School name, address, contact and logo</small></span>
@@ -4808,7 +4812,7 @@ body.import-dialog-open{overflow:hidden;}
   let schoolDetails = loadSchoolDetails();
   const UPI_SETTINGS_KEY = "school-demand-bill-upi-settings-v1";
   const DEFAULT_UPI_SETTINGS = {
-    enabled: false, upiId: "", payeeName: "", qrSize: "medium",
+    enabled: false, payloadMode: "generated", customContent: "", upiId: "", payeeName: "", qrSize: "medium",
     includeAmount: true, includePayee: true, includeReference: true,
     includeStudent: true, includeRoll: true, includeMonth: true,
     merchantCode: "", mode: "", purpose: "", refUrl: "", extraMeta: "",
@@ -4823,6 +4827,8 @@ body.import-dialog-open{overflow:hidden;}
   function persistUpiSettings() {
     upiSettings = {
       enabled: $("enableUpiQr").checked,
+      payloadMode: $("upiPayloadMode").value === "custom" ? "custom" : "generated",
+      customContent: $("upiCustomContent").value,
       upiId: $("upiIdInput").value.trim(),
       payeeName: $("upiPayeeInput").value.trim(),
       qrSize: $("upiQrSize").value,
@@ -4846,6 +4852,9 @@ body.import-dialog-open{overflow:hidden;}
   }
   function hydrateUpiSettings() {
     $("enableUpiQr").checked = Boolean(upiSettings.enabled);
+    $("upiPayloadMode").value = upiSettings.payloadMode === "custom" ? "custom" : "generated";
+    $("upiCustomContent").value = upiSettings.customContent || "";
+    updateUpiPayloadModeUI();
     $("upiIdInput").value = upiSettings.upiId || "";
     $("upiPayeeInput").value = upiSettings.payeeName || "";
     $("upiQrSize").value = ["small", "medium", "large"].includes(upiSettings.qrSize) ? upiSettings.qrSize : "medium";
@@ -4864,6 +4873,11 @@ body.import-dialog-open{overflow:hidden;}
     $("upiQrLabel").value = upiSettings.labelText || "Scan to Pay";
     $("upiQrLabel").disabled = !$("upiShowLabel").checked;
     updateUpiVpaHint();
+  }
+  function updateUpiPayloadModeUI() {
+    const singleQrMode = $("upiPayloadMode").value === "custom";
+    $("upiGeneratedSettings").hidden = singleQrMode;
+    $("upiCustomSettings").hidden = !singleQrMode;
   }
   function isValidUpiVpa(value) {
     const vpa = String(value || "").trim();
@@ -4899,6 +4913,7 @@ body.import-dialog-open{overflow:hidden;}
   }
 
   function buildUpiPaymentUri(student, amount) {
+    if (upiSettings.payloadMode === "custom") return String(upiSettings.customContent || "").trim();
     const pa = String(upiSettings.upiId || "").trim();
     if (!upiSettings.enabled || !isValidUpiVpa(pa)) return "";
     if (upiSettings.includeAmount !== false && (!Number.isFinite(amount) || amount <= 0)) return "";
@@ -4956,8 +4971,8 @@ body.import-dialog-open{overflow:hidden;}
 
   function buildUpiQrCaption(total) {
     const caption = String(upiSettings.labelText || "Scan to Pay").trim() || "Scan to Pay";
-    // The caption must never display an amount when the UPI payload omits it.
-    if (upiSettings.includeAmount === false) return escapeHtml(caption);
+    // A shared custom QR can contain arbitrary content; do not infer or append a bill amount.
+    if (upiSettings.payloadMode === "custom" || upiSettings.includeAmount === false) return escapeHtml(caption);
     const formattedAmount = Number(total).toLocaleString("en-IN", { maximumFractionDigits: 2 });
     return `${escapeHtml(caption)} <strong class="dynamic-value">₹${formattedAmount}</strong>`;
   }
@@ -6374,7 +6389,11 @@ body.import-dialog-open{overflow:hidden;}
   $("sampleCount").addEventListener("change", () => { saveAppSettings(); render(); });
   $("studentDetailsLayout")?.addEventListener("change", () => { saveAppSettings(); render(); });
   hydrateUpiSettings();
-  ["enableUpiQr", "upiIdInput", "upiPayeeInput", "upiQrSize", "upiIncludeAmount", "upiIncludePayee", "upiMerchantCode", "upiMode", "upiPurpose", "upiRefUrl", "upiExtraMeta", "upiIncludeReference", "upiIncludeStudent", "upiIncludeRoll", "upiIncludeMonth", "upiShowLabel", "upiQrLabel"].forEach(id => {
+  $("upiPayloadMode").addEventListener("change", () => {
+    updateUpiPayloadModeUI();
+    persistUpiSettings();
+  });
+  ["enableUpiQr", "upiCustomContent", "upiIdInput", "upiPayeeInput", "upiQrSize", "upiIncludeAmount", "upiIncludePayee", "upiMerchantCode", "upiMode", "upiPurpose", "upiRefUrl", "upiExtraMeta", "upiIncludeReference", "upiIncludeStudent", "upiIncludeRoll", "upiIncludeMonth", "upiShowLabel", "upiQrLabel"].forEach(id => {
     if (id === "upiIdInput") $(id).addEventListener("input", updateUpiVpaHint);
     if (id === "upiShowLabel") $(id).addEventListener("change", () => { $("upiQrLabel").disabled = !$("upiShowLabel").checked; });
     $(id).addEventListener("change", persistUpiSettings);
@@ -6867,4 +6886,32 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
     background: transparent !important;
     background-color: transparent !important;
   }
+  /* QR settings: nested mode panels need their own responsive field layout. */
+  .preview-settings-content > #upiGeneratedSettings,
+  .preview-settings-content > #upiCustomSettings {
+    display:grid; grid-column:1 / -1; grid-template-columns:minmax(0,1fr);
+    align-content:start; align-items:start; gap:10px; width:100%; min-width:0;
+    max-width:100%; box-sizing:border-box;
+  }
+  .preview-settings-content > #upiGeneratedSettings[hidden],
+  .preview-settings-content > #upiCustomSettings[hidden] { display:none !important; }
+  #upiGeneratedSettings > .field, #upiCustomSettings > .field {
+    display:grid; grid-template-columns:minmax(0,1fr); align-content:start;
+    gap:5px; width:100%; min-width:0; max-width:100%; box-sizing:border-box;
+  }
+  #upiGeneratedSettings .field > label, #upiCustomSettings .field > label {
+    display:block; width:100%; min-width:0; margin:0; line-height:1.4;
+    overflow-wrap:anywhere;
+  }
+  #upiGeneratedSettings .field input:not([type="checkbox"]),
+  #upiGeneratedSettings .field select, #upiCustomSettings .field input:not([type="checkbox"]),
+  #upiCustomSettings .field select, #upiCustomSettings .field textarea {
+    display:block; width:100%; min-width:0; max-width:100%; box-sizing:border-box;
+  }
+  #upiGeneratedSettings .field.toggle-field { display:flex; flex-direction:row; align-items:flex-start; gap:9px; width:100%; min-width:0; }
+  #upiGeneratedSettings .field.toggle-field label { flex:1 1 auto; min-width:0; line-height:1.4; }
+  #upiGeneratedSettings .settings-subheading { grid-column:1 / -1; width:100%; box-sizing:border-box; margin:4px 0 0; padding:8px 10px; border-radius:7px; background:#f1f5f9; color:#344054; font-size:13px; font-weight:750; line-height:1.3; }
+  #upiGeneratedSettings .settings-note, #upiCustomSettings .settings-note { display:block; width:100%; min-width:0; margin:0; color:#667085; font-size:11px; line-height:1.45; overflow-wrap:anywhere; }
+  #upiCustomContent { min-height:112px; resize:vertical; padding:10px 11px; border:1px solid #cbd5e1; border-radius:8px; background:#fff; color:#172033; font:inherit; font-size:13px; line-height:1.45; }
+  #upiPayloadMode { min-height:44px; font-weight:650; }
 </style>
