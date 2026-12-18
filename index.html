@@ -6920,83 +6920,142 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 </style>
 
 
-<style id="desktop-workspace-layout-v2">
-/* Desktop-first workspace overrides. Mobile rules below 701px are untouched. */
+
+
+
+
+<style id="desktop-native-app-shell-v3">
+/* Desktop app shell: fixed navigation rail + top workspace + compact command bar. */
 @media (min-width: 1100px) {
-  body { padding:18px 28px 28px !important; }
-  .app-header { width:min(1880px,100%) !important; margin:0 auto 12px !important; }
-  .app-shell { width:min(1880px,100%) !important; margin:0 auto 28px !important; }
-  .bills-screen-header { display:flex; align-items:center; justify-content:space-between; gap:24px; margin:0 0 14px !important; }
-  .bills-heading-copy { flex:0 0 auto; }
+  :root { --desktop-rail:232px; --desktop-gutter:28px; }
+  html, body { min-height:100%; }
+  body {
+    padding:0 0 24px calc(var(--desktop-rail) + var(--desktop-gutter)) !important;
+    background:#f3f6fa !important;
+  }
+  .app-header {
+    position:sticky; top:0; z-index:80;
+    width:auto !important; margin:0 !important;
+    min-height:76px; padding:14px 30px !important;
+    display:flex; align-items:center;
+    border-bottom:1px solid #e1e7ef;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:blur(14px);
+    box-shadow:0 2px 12px rgba(20,40,70,.035);
+  }
+  .app-header .app-heading { padding:0 !important; }
+  .app-header .app-heading h1 { font-size:22px; letter-spacing:-.035em; }
+  .app-header .app-heading p { max-width:none; font-size:12px; }
+  .app-shell {
+    width:auto !important; margin:0 !important; padding:24px 30px 36px;
+    min-height:calc(100vh - 76px); box-sizing:border-box;
+  }
+  .main-workspace { width:100%; max-width:1760px; margin:0 auto; }
+  .bottom-navigation {
+    position:fixed !important; z-index:1000;
+    inset:0 auto 0 0 !important; transform:none !important;
+    width:var(--desktop-rail) !important; min-height:100vh !important;
+    box-sizing:border-box; padding:104px 14px 22px !important;
+    display:flex !important; flex-direction:column !important;
+    justify-content:flex-start !important; align-items:stretch !important;
+    gap:8px !important; border:0 !important; border-right:1px solid #e1e7ef;
+    border-radius:0 !important; background:#fff !important;
+    box-shadow:4px 0 22px rgba(20,40,70,.045) !important;
+    backdrop-filter:none;
+  }
+  .bottom-navigation::before {
+    content:"SCHOOL BILL"; position:absolute; top:28px; left:22px;
+    color:#64748b; font-size:11px; font-weight:850; letter-spacing:.14em;
+  }
+  .bottom-navigation::after {
+    content:"Offline workspace"; position:absolute; top:49px; left:22px;
+    color:#98a2b3; font-size:11px; font-weight:500;
+  }
+  .bottom-navigation a {
+    width:100%; min-height:48px !important; flex:0 0 48px !important;
+    box-sizing:border-box; padding:0 14px; justify-content:flex-start !important;
+    flex-direction:row !important; gap:12px !important;
+    border-radius:10px !important; color:#475467;
+    font-size:13px !important; font-weight:700;
+  }
+  .bottom-navigation a[aria-current="page"] {
+    color:#145da0 !important; background:#edf5fc !important;
+    box-shadow:inset 3px 0 #145da0;
+  }
+  .bottom-navigation .nav-icon { width:20px; text-align:center; font-size:19px; }
+  .bottom-navigation .nav-print-button {
+    order:3; width:100% !important; min-width:0 !important;
+    height:46px !important; min-height:46px !important; flex:0 0 46px !important;
+    margin:10px 0 0 !important; padding:0 14px !important;
+    display:flex !important; align-items:center; justify-content:center;
+    gap:9px; border:0 !important; border-radius:10px !important;
+    background:#146c43 !important; color:#fff !important;
+    box-shadow:none !important; font-size:13px !important;
+  }
+  .bottom-navigation .nav-print-button::after { content:"Print bills"; }
+  .bottom-navigation .nav-print-button svg { width:18px; height:18px; }
+  .bills-screen-header {
+    display:flex; align-items:center; justify-content:space-between;
+    gap:22px; margin:0 0 18px !important; padding:0 0 16px;
+    border-bottom:1px solid #e2e8f0;
+  }
+  .bills-heading-copy h2 { font-size:23px; letter-spacing:-.03em; }
+  .bills-heading-copy p { margin-top:5px; font-size:12px; }
   .bills-header-actions {
-    flex:1 1 auto; width:auto !important; max-width:1080px;
+    flex:1 1 auto; max-width:1000px; width:auto !important;
     display:grid !important; grid-template-columns:repeat(5,minmax(0,1fr)) !important;
-    align-items:stretch; gap:10px !important;
+    gap:9px !important;
   }
   #billsScreen .bills-action-cell {
-    display:flex !important; min-width:0; align-items:stretch; gap:8px;
+    display:flex !important; align-items:stretch; min-width:0; gap:8px;
   }
   #billsScreen .bills-action-cell > button,
   #billsScreen .bills-import-stack > button {
-    width:100%; min-width:0; min-height:52px !important;
-    padding:8px 12px !important; border-radius:10px;
-    font-size:13px !important; line-height:1.2;
+    width:100%; min-width:0; min-height:48px !important;
+    padding:8px 11px !important; border-radius:10px;
+    font-size:12px !important; font-weight:750;
   }
-  #billsScreen .bills-action-cell .action-icon { width:18px; height:18px; }
+  #billsScreen .bills-action-cell .action-icon { width:17px; height:17px; }
   #billsScreen .sample-count-field {
-    width:100%; min-width:0; padding:6px 10px;
+    width:100%; min-width:0; padding:5px 9px;
     border-radius:10px; justify-content:center;
   }
-  #billsScreen .sample-count-field label { font-size:11px; }
-  #billsScreen .sample-count-field select { min-height:28px; font-size:13px; }
-  #billsScreen #status { margin:0 0 12px; }
+  #billsScreen .sample-count-field label { font-size:10px; }
+  #billsScreen .sample-count-field select { min-height:26px; font-size:12px; }
+  #billsScreen #status {
+    margin:0 0 12px; padding:10px 13px;
+    border-radius:9px; font-size:11px;
+  }
   .bill-preview-shell { width:100%; }
   .bill-preview-viewport {
-    width:100% !important; max-width:none !important;
-    height:calc(100vh - 250px); max-height:none !important; min-height:420px;
-    overflow:auto !important; padding:16px !important;
-    border:1px solid #dbe3ec; border-radius:14px;
+    width:100% !important; height:calc(100vh - 270px);
+    min-height:460px; max-height:none !important;
+    padding:18px !important; overflow:auto !important;
+    border:1px solid #dce4ed; border-radius:14px;
     background:#e9eef5; box-sizing:border-box !important;
   }
   #billsScreen .bill-preview-viewport > #pages {
-    display:flex !important; flex-direction:column !important;
-    align-items:center !important; justify-content:flex-start !important;
+    display:flex !important; flex-direction:row !important;
+    flex-wrap:wrap !important; align-items:flex-start !important;
+    justify-content:center !important; gap:22px !important;
     width:100% !important; min-width:0 !important; max-width:none !important;
-    gap:22px !important; padding:0 !important; margin:0 auto !important;
+    padding:0 !important; margin:0 auto !important;
   }
   #billsScreen .bill-preview-viewport > #pages > .page {
-    flex:0 0 auto !important; width:202mm !important; min-width:202mm !important;
-    max-width:202mm !important; margin:0 auto !important;
+    flex:0 1 auto !important; width:202mm !important;
+    min-width:202mm !important; max-width:202mm !important;
+    margin:0 !important;
   }
   .desktop-preview-zoom-toolbar {
-    display:flex; justify-content:flex-end; align-items:center;
-    gap:6px; margin:0 0 8px; padding:0 2px;
+    display:flex; align-items:center; justify-content:flex-end;
+    gap:6px; margin:0 0 8px;
   }
   .desktop-preview-zoom-toolbar button {
     min-width:38px; min-height:30px; padding:4px 10px;
-    border:1px solid #cbd5e1; border-radius:7px;
+    border:1px solid #d5dee8; border-radius:7px;
     background:#fff; color:#344054; font-size:12px; font-weight:700;
   }
-  .desktop-preview-zoom-value { min-width:48px; text-align:center; font-size:12px; font-weight:700; color:#475467; }
-  .bottom-navigation {
-    position:fixed !important; z-index:1000; top:18px !important; right:28px !important;
-    left:auto !important; bottom:auto !important; transform:none !important;
-    width:330px !important; min-height:48px !important;
-    display:flex !important; justify-content:flex-end; gap:8px !important;
-    padding:4px !important; border-radius:12px !important;
-    background:rgba(255,255,255,.96); box-shadow:0 3px 14px rgba(16,36,60,.08);
-  }
-  .bottom-navigation a {
-    flex:1 1 0; min-height:40px !important; flex-direction:row !important;
-    gap:7px !important; font-size:12px !important;
-  }
-  .bottom-navigation .nav-print-button {
-    flex:0 0 104px; width:104px !important; height:40px !important;
-    min-height:40px !important; margin:0 !important; padding:0 12px;
-    border:0 !important; border-radius:9px !important;
-    font-size:12px !important; box-shadow:none !important;
-  }
-  .bottom-navigation .nav-print-button svg { width:19px; height:19px; }
+  .desktop-preview-zoom-value { min-width:48px; text-align:center; color:#475467; font-size:12px; font-weight:700; }
   #settingsScreen {
     display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
     align-items:start; gap:16px;
@@ -7005,6 +7064,8 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
   #settingsScreen > .screen-heading { grid-column:1/-1; margin:0 0 2px; }
   #settingsScreen > .control-section {
     width:100%; min-width:0; margin:0; align-self:start; overflow:visible;
+    border:1px solid #e1e7ef; border-radius:13px;
+    background:#fff; box-shadow:0 2px 8px rgba(20,40,70,.025);
   }
   #settingsScreen > #bill-setup-section,
   #settingsScreen > #import-section,
@@ -7020,9 +7081,7 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
   #settingsScreen .section-content > .bill-item-editor,
   #settingsScreen .section-content > .extra-fees,
   #settingsScreen .section-content > #upiGeneratedSettings,
-  #settingsScreen .section-content > #upiCustomSettings {
-    grid-column:1/-1; min-width:0;
-  }
+  #settingsScreen .section-content > #upiCustomSettings { grid-column:1/-1; min-width:0; }
   #settingsScreen #upiGeneratedSettings,
   #settingsScreen #upiCustomSettings {
     display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
@@ -7042,8 +7101,6 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 @media (min-width:701px) and (max-width:1099px) {
   body { padding:14px 18px 24px !important; }
   .app-header,.app-shell { width:100% !important; }
-  .bills-header-actions { display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:8px !important; }
-  #billsScreen .bills-action-cell > button { min-height:46px !important; font-size:12px !important; }
   .bottom-navigation {
     position:sticky !important; top:8px !important; bottom:auto !important;
     left:auto !important; right:auto !important; transform:none !important;
