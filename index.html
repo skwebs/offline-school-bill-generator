@@ -2663,58 +2663,6 @@ body.import-dialog-open{overflow:hidden;}
   }
 
 
-/* Desktop v2: bounded navigation and workspace on touch devices using desktop-site mode. */
-:root { --desktop-workspace-max: 1500px; --desktop-navigation-max: 760px; }
-@media (min-width:701px) and (pointer: coarse) {
-  *, *::before, *::after { box-sizing: border-box; }
-  body { padding: 14px 16px 104px !important; }
-  .app-header, .app-shell {
-    width: min(100%, var(--desktop-workspace-max)) !important;
-    max-width: var(--desktop-workspace-max) !important;
-    margin-left: auto !important; margin-right: auto !important;
-  }
-  .app-shell { padding-left: clamp(12px, 2vw, 28px) !important; padding-right: clamp(12px, 2vw, 28px) !important; }
-  .main-workspace { width:100%; max-width:100%; min-width:0; margin-inline:auto; }
-  .bottom-navigation {
-    position:fixed !important;
-    inset: auto auto max(12px, env(safe-area-inset-bottom)) 50% !important;
-    transform:translateX(-50%) !important;
-    width:min(calc(100vw - 32px), var(--desktop-navigation-max)) !important;
-    max-width:var(--desktop-navigation-max) !important;
-    min-height:64px !important; height:auto !important;
-    display:grid !important; grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr) !important;
-    align-items:center !important; justify-content:stretch !important;
-    gap:8px !important; padding:7px 12px !important;
-    border:1px solid #dbe3ec !important; border-radius:18px !important;
-    background:rgba(255,255,255,.97) !important;
-    box-shadow:0 8px 28px rgba(16,36,60,.16) !important;
-    backdrop-filter:blur(14px) !important;
-  }
-  .bottom-navigation::before, .bottom-navigation::after { display:none !important; content:none !important; }
-  .bottom-navigation a {
-    width:auto !important; min-width:0 !important; min-height:46px !important;
-    height:auto !important; flex:initial !important; margin:0 !important;
-    display:flex !important; flex-direction:column !important;
-    align-items:center !important; justify-content:center !important;
-    gap:3px !important; padding:4px 8px !important;
-    border-radius:10px !important; font-size:11px !important;
-  }
-  .bottom-navigation .nav-print-button {
-    order:initial !important; justify-self:center !important;
-    width:54px !important; min-width:54px !important; max-width:54px !important;
-    height:54px !important; min-height:54px !important; flex:initial !important;
-    margin:0 !important; padding:0 !important; border:0 !important;
-    border-radius:14px !important; display:grid !important; place-items:center !important;
-  }
-  .bottom-navigation .nav-print-button::after { content:none !important; }
-  .print-action-bar {
-    width:min(calc(100% - 24px), var(--desktop-navigation-max)) !important;
-    max-width:var(--desktop-navigation-max) !important;
-    margin-inline:auto !important;
-    box-sizing:border-box !important;
-  }
-  #billsScreen .bill-preview-viewport { max-width:100%; min-width:0; overflow:auto; }
-}
 
 </style>
 <style id="bill-payment-row-layout">
@@ -4847,6 +4795,413 @@ body.import-dialog-open{overflow:hidden;}
   body { padding: 0 !important; background: #fff !important; }
   .app-shell { min-height: 0 !important; padding: 0 !important; }
   .bill-preview-viewport { height: auto !important; min-height: 0 !important; }
+}
+</style>
+
+
+<style id="desktop-layout-v3">
+/* Authoritative desktop/tablet layout. Keep legacy mobile and print rules intact. */
+@media (min-width: 701px) {
+  :root {
+    --desktop-rail-width: 240px;
+    --desktop-content-max: 1500px;
+    --desktop-command-max: 1040px;
+  }
+
+  body {
+    box-sizing: border-box;
+    overflow-x: hidden !important;
+  }
+
+  .app-header,
+  .app-shell {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: var(--desktop-content-max) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .app-header {
+    min-height: 68px !important;
+    padding: 12px 28px !important;
+    background: rgba(255,255,255,.97) !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+  }
+
+  .app-header .app-heading {
+    padding: 0 !important;
+    border: 0 !important;
+  }
+
+  .app-header .app-heading h1 {
+    margin: 0 0 3px !important;
+    font-size: 21px !important;
+    line-height: 1.2 !important;
+  }
+
+  .app-header .app-heading p {
+    max-width: none !important;
+    margin: 0 !important;
+    font-size: 12px !important;
+  }
+
+  .app-shell {
+    min-height: calc(100dvh - 68px) !important;
+    padding: 20px 28px 28px !important;
+    margin-bottom: 0 !important;
+    display: block !important;
+  }
+
+  .main-workspace {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 auto !important;
+  }
+
+  /* Replace viewport-unit giant cards with a compact command bar. */
+  #billsScreen .bills-screen-header {
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 18px !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 0 12px !important;
+    padding: 0 0 12px !important;
+    border: 0 !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    overflow: visible !important;
+  }
+
+  #billsScreen .bills-heading-copy {
+    display: block !important;
+    flex: 0 0 190px !important;
+    min-width: 150px !important;
+  }
+
+  #billsScreen .bills-heading-copy h2 {
+    margin: 0 !important;
+    font-size: 21px !important;
+    line-height: 1.2 !important;
+  }
+
+  #billsScreen .bills-heading-copy p {
+    margin: 4px 0 0 !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+  }
+
+  #billsScreen .bills-header-actions {
+    box-sizing: border-box !important;
+    display: grid !important;
+    flex: 1 1 auto !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    width: 100% !important;
+    max-width: var(--desktop-command-max) !important;
+    min-width: 0 !important;
+    height: auto !important;
+    margin: 0 0 0 auto !important;
+    padding: 7px !important;
+    border: 1px solid #e0e7ef !important;
+    border-radius: 13px !important;
+    background: #fff !important;
+    box-shadow: 0 3px 12px rgba(20,40,70,.045) !important;
+  }
+
+  #billsScreen .bills-header-actions > .bills-action-cell {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    align-items: stretch !important;
+    justify-content: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #billsScreen .bills-header-actions > .bills-action-cell > button {
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 7px !important;
+    width: 100% !important;
+    height: 44px !important;
+    min-width: 0 !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    margin: 0 !important;
+    padding: 6px 8px !important;
+    border: 1px solid #dce5ee !important;
+    border-radius: 9px !important;
+    background: #f8fafc !important;
+    color: #34465b !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1.15 !important;
+    white-space: nowrap !important;
+    box-shadow: none !important;
+  }
+
+  #billsScreen .bills-header-actions > .bills-action-cell > button .action-icon {
+    display: block !important;
+    flex: 0 0 18px !important;
+    width: 18px !important;
+    height: 18px !important;
+    max-width: 18px !important;
+    max-height: 18px !important;
+  }
+
+  #billsScreen .bills-header-actions > .bills-action-cell > #openImportFromBills {
+    border-color: #155da2 !important;
+    background: #155da2 !important;
+    color: #fff !important;
+  }
+
+  #billsScreen .bills-header-actions > .bills-action-cell > #clearImportedDataAction:disabled,
+  #billsScreen .bills-header-actions > .bills-action-cell > #remapImportedFileBtn:disabled {
+    background: #f1f3f6 !important;
+    color: #98a2b3 !important;
+  }
+
+  #billsScreen .bills-header-actions > .bills-action-cell-remap > .sample-count-field:not([hidden]) {
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 2px !important;
+    width: 100% !important;
+    height: 44px !important;
+    min-width: 0 !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    margin: 0 !important;
+    padding: 3px 5px !important;
+    border: 1px solid #dce5ee !important;
+    border-radius: 9px !important;
+    background: #f8fafc !important;
+  }
+
+  #billsScreen .bills-header-actions > .bills-action-cell-remap > .sample-count-field > label {
+    width: 100% !important;
+    margin: 0 !important;
+    color: #718096 !important;
+    font-size: 9px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    text-align: center !important;
+  }
+
+  #billsScreen .bills-header-actions > .bills-action-cell-remap > .sample-count-field > select {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 21px !important;
+    margin: 0 !important;
+    padding: 0 2px !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #25364a !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    line-height: 1.1 !important;
+    text-align: center !important;
+    text-align-last: center !important;
+  }
+
+  #billsScreen #status {
+    margin: 0 0 10px !important;
+    padding: 9px 12px !important;
+    font-size: 11px !important;
+  }
+
+  .bill-preview-shell,
+  #billsScreen .bill-preview-viewport {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  #billsScreen .bill-preview-viewport {
+    height: calc(100dvh - 245px) !important;
+    min-height: 360px !important;
+    max-height: none !important;
+    overflow: auto !important;
+    overscroll-behavior: contain;
+  }
+
+  #billsScreen .bill-preview-viewport > #pages {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    justify-content: center !important;
+    align-content: start !important;
+  }
+
+  #settingsScreen[hidden],
+  .screen-panel[hidden] {
+    display: none !important;
+  }
+}
+
+@media (min-width: 900px) {
+  body {
+    padding: 0 0 24px var(--desktop-rail-width) !important;
+    background: #f3f6fa !important;
+  }
+
+  .bottom-navigation {
+    position: fixed !important;
+    z-index: 1000 !important;
+    inset: 0 auto 0 0 !important;
+    transform: none !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    width: var(--desktop-rail-width) !important;
+    min-width: var(--desktop-rail-width) !important;
+    max-width: var(--desktop-rail-width) !important;
+    height: 100dvh !important;
+    min-height: 100dvh !important;
+    margin: 0 !important;
+    padding: 104px 14px 22px !important;
+    border: 0 !important;
+    border-right: 1px solid #e1e7ef !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    box-shadow: 4px 0 22px rgba(20,40,70,.045) !important;
+    backdrop-filter: none !important;
+  }
+
+  .bottom-navigation::before {
+    content: "OFFLINE SCHOOL BILLS" !important;
+    position: absolute !important;
+    top: 28px !important;
+    left: 20px !important;
+    color: #34465b !important;
+    font-size: 11px !important;
+    font-weight: 850 !important;
+    letter-spacing: .12em !important;
+  }
+
+  .bottom-navigation::after {
+    content: "BILL GENERATION WORKSPACE" !important;
+    position: absolute !important;
+    top: 49px !important;
+    left: 20px !important;
+    color: #98a2b3 !important;
+    font-size: 9px !important;
+    letter-spacing: .06em !important;
+  }
+
+  .bottom-navigation a {
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex: 0 0 46px !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 11px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 46px !important;
+    margin: 0 !important;
+    padding: 0 12px !important;
+    border: 1px solid transparent !important;
+    border-radius: 9px !important;
+    color: #475467 !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+  }
+
+  .bottom-navigation a[aria-current="page"] {
+    border-color: #d8e8f7 !important;
+    background: #edf5fc !important;
+    color: #145da0 !important;
+    box-shadow: inset 3px 0 #145da0 !important;
+  }
+
+  .bottom-navigation .nav-icon {
+    width: 20px !important;
+    font-size: 18px !important;
+    text-align: center !important;
+  }
+
+  .bottom-navigation .nav-print-button {
+    display: flex !important;
+    flex: 0 0 46px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 9px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    margin: 10px 0 0 !important;
+    padding: 0 12px !important;
+    border: 0 !important;
+    border-radius: 9px !important;
+    background: #176b49 !important;
+    color: #fff !important;
+    box-shadow: none !important;
+    font-size: 13px !important;
+  }
+
+  .bottom-navigation .nav-print-button::after {
+    content: "Print bills" !important;
+  }
+
+  .bottom-navigation .nav-print-button svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+
+  .app-header {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 80 !important;
+  }
+}
+
+@media (min-width: 701px) and (max-width: 899px) {
+  body { padding: 10px 12px 96px !important; }
+  .app-header { margin-bottom: 8px !important; }
+  .app-shell { padding: 12px 0 20px !important; }
+  #billsScreen .bills-screen-header {
+    align-items: flex-start !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+  #billsScreen .bills-heading-copy { flex: 0 0 auto !important; }
+  #billsScreen .bills-header-actions {
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+  #billsScreen .bills-header-actions > .bills-action-cell > button {
+    gap: 5px !important;
+    padding-inline: 4px !important;
+    font-size: 10px !important;
+  }
 }
 </style>
 
