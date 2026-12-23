@@ -1,10 +1,13 @@
-const CACHE_NAME = "offline-school-bill-generator-v4";
+const CACHE_NAME = "offline-school-bill-generator-v5";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./icon-192.png",
-  "./icon-512.png"
+  "./icon-512.png",
+  "./assets/fonts/DemandSans-Regular.ttf",
+  "./assets/fonts/DemandSans-Bold.ttf",
+  "./assets/fonts/DemandHeading-Bold.ttf"
 ];
 
 self.addEventListener("install", event => {
