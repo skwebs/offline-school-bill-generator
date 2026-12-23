@@ -5260,28 +5260,18 @@ body.import-dialog-open{overflow:hidden;}
 <div class="field"><label for="billDate">Bill Date</label><input id="billDate" type="date"/></div>
 </div>
 </div>
-</details><details class="control-section import-section" id="import-section" open="">
+</details><details class="control-section import-section" id="import-section">
 <summary>
 <span class="section-icon">01</span>
-<span class="section-summary-text"><strong>Import students</strong><small>Excel, CSV or choose a sample</small></span>
+<span class="section-summary-text"><strong>CSV template</strong><small>Download a sample file with the required student-bill columns</small></span>
 <span aria-hidden="true" class="section-chevron">⌄</span>
 </summary>
 <div class="section-content">
-<div class="import-primary">
-<div class="field">
-<label for="csvFile">Import student bills (Excel / CSV)</label>
-<label class="file-button" for="csvFile">Choose Excel / CSV</label>
-<input accept=".xlsx,.xls,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" id="csvFile" type="file"/>
-</div>
-</div>
 <div class="import-secondary-actions">
 <button class="secondary" id="sampleBtn" type="button">Download CSV template</button>
-<button class="secondary" disabled="" id="clearBtn" type="button">Clear imported data</button>
 </div>
-<div class="hint">
-    Excel/CSV headers: name, class, roll, month, tuition, transport, generator, examination, annual, previousDues.
-    Choose one or more worksheets during import (internet is required to load the Excel reader on first use). Amounts are in rupees. Four bills are placed on each A4 portrait page.
-  </div>
+<input accept=".xlsx,.xls,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" id="csvFile" type="file" hidden/>
+<button id="clearBtn" type="button" hidden disabled></button>
 </div>
 </details><details class="control-section" id="fee-section">
 <summary>
