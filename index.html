@@ -6408,10 +6408,7 @@ body.import-dialog-open{overflow:hidden;}
     try {
       const printDoc = printWindow.document;
       printDoc.open();
-      printDoc.write("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Demand Bills</title></head><body>
-
-
-</body></html>");
+      printDoc.write("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Demand Bills</title></head><body></body></html>");
       printDoc.close();
       printDoc.documentElement.style.setProperty(
         "--bill-static-text-setting",
