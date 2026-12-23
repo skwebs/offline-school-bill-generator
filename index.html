@@ -5205,6 +5205,139 @@ body.import-dialog-open{overflow:hidden;}
 }
 </style>
 
+
+<style id="three-column-workspace">
+/* Desktop workspace: navigation rail + independent settings + bill preview. */
+@media (min-width: 900px) {
+  body.has-split-workspace .app-shell {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 16px 18px 20px !important;
+  }
+
+  body.has-split-workspace .main-workspace {
+    display: grid !important;
+    grid-template-columns: minmax(220px, clamp(220px, 25vw, 320px)) minmax(0, 1fr) !important;
+    align-items: stretch !important;
+    gap: 14px !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+
+  body.has-split-workspace #settingsScreen.is-settings-side-panel {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    max-height: calc(100dvh - 104px) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    padding: 0 4px 12px 0 !important;
+    scrollbar-gutter: stable;
+  }
+
+  body.has-split-workspace #settingsScreen.is-settings-side-panel > .screen-heading {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 5 !important;
+    margin: 0 0 10px !important;
+    padding: 12px 10px !important;
+    border: 1px solid #e0e7ef !important;
+    border-radius: 11px !important;
+    background: #f8fafc !important;
+  }
+
+  body.has-split-workspace #settingsScreen.is-settings-side-panel > .control-section {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 0 10px !important;
+  }
+
+  body.has-split-workspace #settingsScreen.is-settings-side-panel .section-content {
+    padding: 12px !important;
+  }
+
+  body.has-split-workspace #settingsScreen.is-settings-side-panel .bill-dates {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  body.has-split-workspace #billsScreen {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    max-height: calc(100dvh - 104px) !important;
+    overflow: hidden !important;
+  }
+
+  body.has-split-workspace #billsScreen .bills-screen-header {
+    flex: 0 0 auto !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+  }
+
+  body.has-split-workspace #billsScreen #status {
+    flex: 0 0 auto !important;
+  }
+
+  body.has-split-workspace #billsScreen .bill-preview-shell {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  body.has-split-workspace #billsScreen .bill-preview-viewport {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: auto !important;
+    overscroll-behavior: contain;
+  }
+
+  body.has-split-workspace #billsScreen #pages {
+    width: max-content !important;
+    min-width: 100% !important;
+    max-width: none !important;
+    justify-content: center !important;
+  }
+
+  body:not(.has-split-workspace) .main-workspace {
+    display: block !important;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1099px) {
+  body.has-split-workspace .main-workspace {
+    grid-template-columns: minmax(205px, 235px) minmax(0, 1fr) !important;
+    gap: 10px !important;
+  }
+
+  body.has-split-workspace #settingsScreen.is-settings-side-panel .section-content {
+    padding: 10px !important;
+  }
+
+  body.has-split-workspace #settingsScreen.is-settings-side-panel .control-section summary {
+    gap: 8px !important;
+  }
+
+  body.has-split-workspace #billsScreen .bills-header-actions {
+    gap: 5px !important;
+  }
+
+  body.has-split-workspace #billsScreen .bills-header-actions button {
+    padding-inline: 8px !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <header class="app-header">
@@ -7169,13 +7302,26 @@ body.import-dialog-open{overflow:hidden;}
   const screens = [...document.querySelectorAll("[data-screen]")];
   const validScreens = new Set(screenLinks.map(link => link.dataset.screenLink));
 
+  let activeWorkspaceScreen = "bills";
+  const desktopSplitQuery = window.matchMedia("(min-width: 900px)");
+
   function activateScreen(screen, { updateUrl = false } = {}) {
     const active = validScreens.has(screen) ? screen : "bills";
+    activeWorkspaceScreen = active;
+    const useSplitWorkspace = desktopSplitQuery.matches && active === "bills";
+
     screens.forEach(panel => {
-      const visible = panel.dataset.screen === active;
+      const isBills = panel.dataset.screen === "bills";
+      const isSettings = panel.dataset.screen === "settings";
+      const visible = active === "settings"
+        ? isSettings
+        : (isBills || (useSplitWorkspace && isSettings));
       panel.hidden = !visible;
-      panel.classList.toggle("is-active", visible);
+      panel.classList.toggle("is-active", panel.dataset.screen === active);
+      panel.classList.toggle("is-settings-side-panel", useSplitWorkspace && isSettings);
     });
+    document.body.classList.toggle("has-split-workspace", useSplitWorkspace);
+
     screenLinks.forEach(link => {
       if (link.dataset.screenLink === active) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
@@ -7183,6 +7329,13 @@ body.import-dialog-open{overflow:hidden;}
     if (updateUrl && location.hash !== `#${active}`) {
       history.pushState({ screen: active }, "", `#${active}`);
     }
+  }
+
+  const handleWorkspaceResize = () => activateScreen(activeWorkspaceScreen);
+  if (typeof desktopSplitQuery.addEventListener === "function") {
+    desktopSplitQuery.addEventListener("change", handleWorkspaceResize);
+  } else {
+    desktopSplitQuery.addListener(handleWorkspaceResize);
   }
 
   screenLinks.forEach(link => link.addEventListener("click", event => {
