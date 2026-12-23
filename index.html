@@ -5206,137 +5206,7 @@ body.import-dialog-open{overflow:hidden;}
 </style>
 
 
-<style id="three-column-workspace">
-/* Desktop workspace: navigation rail + independent settings + bill preview. */
-@media (min-width: 900px) {
-  body.has-split-workspace .app-shell {
-    width: 100% !important;
-    max-width: none !important;
-    min-width: 0 !important;
-    margin: 0 !important;
-    padding: 16px 18px 20px !important;
-  }
 
-  body.has-split-workspace .main-workspace {
-    display: grid !important;
-    grid-template-columns: minmax(220px, clamp(220px, 25vw, 320px)) minmax(0, 1fr) !important;
-    align-items: stretch !important;
-    gap: 14px !important;
-    width: 100% !important;
-    max-width: none !important;
-    min-width: 0 !important;
-    margin: 0 !important;
-  }
-
-  body.has-split-workspace #settingsScreen.is-settings-side-panel {
-    display: block !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: none !important;
-    max-height: calc(100dvh - 104px) !important;
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
-    overscroll-behavior: contain;
-    padding: 0 4px 12px 0 !important;
-    scrollbar-gutter: stable;
-  }
-
-  body.has-split-workspace #settingsScreen.is-settings-side-panel > .screen-heading {
-    position: sticky !important;
-    top: 0 !important;
-    z-index: 5 !important;
-    margin: 0 0 10px !important;
-    padding: 12px 10px !important;
-    border: 1px solid #e0e7ef !important;
-    border-radius: 11px !important;
-    background: #f8fafc !important;
-  }
-
-  body.has-split-workspace #settingsScreen.is-settings-side-panel > .control-section {
-    width: 100% !important;
-    max-width: none !important;
-    margin: 0 0 10px !important;
-  }
-
-  body.has-split-workspace #settingsScreen.is-settings-side-panel .section-content {
-    padding: 12px !important;
-  }
-
-  body.has-split-workspace #settingsScreen.is-settings-side-panel .bill-dates {
-    grid-template-columns: minmax(0, 1fr) !important;
-  }
-
-  body.has-split-workspace #billsScreen {
-    display: flex !important;
-    flex-direction: column !important;
-    min-width: 0 !important;
-    width: 100% !important;
-    max-width: none !important;
-    max-height: calc(100dvh - 104px) !important;
-    overflow: hidden !important;
-  }
-
-  body.has-split-workspace #billsScreen .bills-screen-header {
-    flex: 0 0 auto !important;
-    flex-wrap: wrap !important;
-    gap: 10px !important;
-  }
-
-  body.has-split-workspace #billsScreen #status {
-    flex: 0 0 auto !important;
-  }
-
-  body.has-split-workspace #billsScreen .bill-preview-shell {
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-    min-height: 0 !important;
-    overflow: hidden !important;
-  }
-
-  body.has-split-workspace #billsScreen .bill-preview-viewport {
-    width: 100% !important;
-    height: 100% !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    overflow: auto !important;
-    overscroll-behavior: contain;
-  }
-
-  body.has-split-workspace #billsScreen #pages {
-    width: max-content !important;
-    min-width: 100% !important;
-    max-width: none !important;
-    justify-content: center !important;
-  }
-
-  body:not(.has-split-workspace) .main-workspace {
-    display: block !important;
-  }
-}
-
-@media (min-width: 900px) and (max-width: 1099px) {
-  body.has-split-workspace .main-workspace {
-    grid-template-columns: minmax(205px, 235px) minmax(0, 1fr) !important;
-    gap: 10px !important;
-  }
-
-  body.has-split-workspace #settingsScreen.is-settings-side-panel .section-content {
-    padding: 10px !important;
-  }
-
-  body.has-split-workspace #settingsScreen.is-settings-side-panel .control-section summary {
-    gap: 8px !important;
-  }
-
-  body.has-split-workspace #billsScreen .bills-header-actions {
-    gap: 5px !important;
-  }
-
-  body.has-split-workspace #billsScreen .bills-header-actions button {
-    padding-inline: 8px !important;
-  }
-}
-</style>
 
 </head>
 <body>
@@ -5385,7 +5255,7 @@ body.import-dialog-open{overflow:hidden;}
 <div aria-label="Scrollable demand bill preview" class="bill-preview-viewport" id="billPreviewViewport" role="region" tabindex="0">
 <main aria-label="Demand bill preview" class="pages" id="pages"></main>
 </div>
-</div></section><section class="screen-panel" data-screen="settings" hidden="True" id="settingsScreen"><div class="screen-heading"><div><h2>Settings</h2><p>Configure bill generation, imports, fees and school details.</p></div></div><details class="control-section" id="bill-setup-section" open="">
+</div></section><section class="screen-panel" data-screen="settings" hidden="True" id="settingsScreen"><div class="screen-heading"><div><h2>Settings</h2><p>Configure bill generation, imports, fees and school details.</p></div><button class="secondary settings-panel-toggle" id="collapseSettingsPanelBtn" type="button" aria-expanded="true">Collapse</button></div><details class="control-section" id="bill-setup-section" open="">
 <summary><span class="section-icon">00</span><span class="section-summary-text"><strong>Bill setup</strong><small>Dates used on every generated bill</small></span><span aria-hidden="true" class="section-chevron">⌄</span></summary>
 <div class="section-content">
 <div class="bill-dates-heading"><strong>Bill Month</strong><label class="billing-month-field"><input aria-label="Bill Month" id="billingMonth" type="month"/></label></div><div class="bill-dates" id="billDates">
@@ -6886,7 +6756,162 @@ body.import-dialog-open{overflow:hidden;}
     try {
       const printDoc = printWindow.document;
       printDoc.open();
-      printDoc.write("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Demand Bills</title></head><body></body></html>");
+      printDoc.write("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Demand Bills</title><style id="desktop-v4-workspace">
+/* Desktop-v4: keep the bill preview primary; settings are a compact collapsible side panel. */
+@media (min-width: 900px) {
+  body.has-split-workspace .app-shell {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 14px 16px 18px !important;
+  }
+
+  body.has-split-workspace .main-workspace {
+    display: grid !important;
+    grid-template-columns: minmax(205px, 245px) minmax(0, 1fr) !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+
+  body.has-split-workspace #settingsScreen.is-settings-side-panel {
+    display: block !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    max-height: calc(100dvh - 92px) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    padding: 0 3px 12px 0 !important;
+    scrollbar-gutter: stable;
+  }
+
+  body.has-split-workspace #settingsScreen.is-settings-side-panel > .screen-heading {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 5 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    margin: 0 0 9px !important;
+    padding: 10px !important;
+    border: 1px solid #e0e7ef !important;
+    border-radius: 10px !important;
+    background: #f8fafc !important;
+  }
+
+  body.has-split-workspace #settingsScreen.is-settings-side-panel > .screen-heading h2 {
+    font-size: 16px !important;
+  }
+
+  body.has-split-workspace #settingsScreen.is-settings-side-panel > .screen-heading p {
+    font-size: 10px !important;
+    line-height: 1.35 !important;
+  }
+
+  body.has-split-workspace #settingsScreen.is-settings-side-panel > .control-section {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 0 8px !important;
+  }
+
+  body.has-split-workspace #settingsScreen.is-settings-side-panel .section-content {
+    padding: 10px !important;
+  }
+
+  body.has-split-workspace #settingsScreen.is-settings-side-panel .bill-dates {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  body.has-split-workspace #billsScreen {
+    display: flex !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    max-height: calc(100dvh - 92px) !important;
+    overflow: hidden !important;
+  }
+
+  body.has-split-workspace #billsScreen .bills-screen-header {
+    flex: 0 0 auto !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+
+  body.has-split-workspace #billsScreen .bills-header-actions {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    flex-wrap: wrap !important;
+  }
+
+  body.has-split-workspace #billsScreen .bills-header-actions button {
+    padding-inline: 8px !important;
+  }
+
+  body.has-split-workspace #billsScreen #status {
+    flex: 0 0 auto !important;
+  }
+
+  body.has-split-workspace #billsScreen .bill-preview-shell {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  body.has-split-workspace #billsScreen .bill-preview-viewport {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: auto !important;
+    overscroll-behavior: contain;
+  }
+
+  body.has-split-workspace #billsScreen #pages {
+    width: max-content !important;
+    min-width: 100% !important;
+    max-width: none !important;
+  }
+
+  body.settings-panel-collapsed .main-workspace {
+    display: block !important;
+  }
+
+  body.settings-panel-collapsed #billsScreen {
+    max-height: calc(100dvh - 92px) !important;
+  }
+
+  .settings-panel-toggle {
+    flex: 0 0 auto !important;
+    min-height: 30px !important;
+    padding: 5px 8px !important;
+    font-size: 11px !important;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1099px) {
+  body.has-split-workspace .main-workspace {
+    grid-template-columns: minmax(190px, 215px) minmax(0, 1fr) !important;
+    gap: 9px !important;
+  }
+
+  body.has-split-workspace #settingsScreen.is-settings-side-panel .section-content {
+    padding: 8px !important;
+  }
+}
+</style>
+</head><body></body></html>");
       printDoc.close();
       printDoc.documentElement.style.setProperty(
         "--bill-static-text-setting",
@@ -7303,24 +7328,37 @@ body.import-dialog-open{overflow:hidden;}
   const validScreens = new Set(screenLinks.map(link => link.dataset.screenLink));
 
   let activeWorkspaceScreen = "bills";
+  let settingsPanelCollapsed = false;
   const desktopSplitQuery = window.matchMedia("(min-width: 900px)");
 
   function activateScreen(screen, { updateUrl = false } = {}) {
     const active = validScreens.has(screen) ? screen : "bills";
     activeWorkspaceScreen = active;
-    const useSplitWorkspace = desktopSplitQuery.matches && active === "bills";
+    if (active === "settings") settingsPanelCollapsed = false;
+
+    const desktopSettingsMode = desktopSplitQuery.matches && active === "settings";
+    const showSettingsPanel = desktopSettingsMode && !settingsPanelCollapsed;
 
     screens.forEach(panel => {
       const isBills = panel.dataset.screen === "bills";
       const isSettings = panel.dataset.screen === "settings";
-      const visible = active === "settings"
-        ? isSettings
-        : (isBills || (useSplitWorkspace && isSettings));
+      const visible = isBills
+        ? (active === "bills" || desktopSettingsMode)
+        : (active === "settings" && (!desktopSplitQuery.matches || showSettingsPanel));
       panel.hidden = !visible;
       panel.classList.toggle("is-active", panel.dataset.screen === active);
-      panel.classList.toggle("is-settings-side-panel", useSplitWorkspace && isSettings);
+      panel.classList.toggle("is-settings-side-panel", showSettingsPanel && isSettings);
     });
-    document.body.classList.toggle("has-split-workspace", useSplitWorkspace);
+
+    document.body.classList.toggle("has-split-workspace", desktopSettingsMode);
+    document.body.classList.toggle("settings-panel-collapsed", desktopSettingsMode && settingsPanelCollapsed);
+
+    const collapseButton = $("collapseSettingsPanelBtn");
+    if (collapseButton) {
+      collapseButton.setAttribute("aria-expanded", String(showSettingsPanel));
+      collapseButton.setAttribute("aria-label", showSettingsPanel ? "Collapse settings panel" : "Expand settings panel");
+      collapseButton.textContent = showSettingsPanel ? "Collapse" : "Settings";
+    }
 
     screenLinks.forEach(link => {
       if (link.dataset.screenLink === active) link.setAttribute("aria-current", "page");
