@@ -5577,6 +5577,40 @@ body.import-dialog-open{overflow:hidden;}
   #billsScreen .bill-preview-viewport { height:65dvh !important; }
 }
 </style>
+<style id="desktop-v6-single-column-settings">
+@media (min-width:900px) {
+  .bottom-navigation #settingsScreen {
+    display:block !important; width:100% !important; max-width:100% !important;
+    min-width:0 !important; overflow-x:hidden !important;
+  }
+  .bottom-navigation #settingsScreen[hidden] { display:none !important; }
+  .bottom-navigation #settingsScreen > .screen-heading {
+    display:flex !important; flex-direction:column !important; align-items:stretch !important;
+    gap:8px !important; padding:10px !important; margin:0 0 8px !important;
+  }
+  .bottom-navigation #settingsScreen > .control-section {
+    display:block !important; grid-column:auto !important;
+    width:100% !important; min-width:0 !important; max-width:100% !important;
+    margin:0 0 8px !important; box-sizing:border-box !important;
+  }
+  .bottom-navigation #settingsScreen .section-content,
+  .bottom-navigation #settingsScreen #fee-section .section-content,
+  .bottom-navigation #settingsScreen #preview-section .section-content,
+  .bottom-navigation #settingsScreen #upi-qr-section .section-content,
+  .bottom-navigation #settingsScreen #upiGeneratedSettings,
+  .bottom-navigation #settingsScreen #upiCustomSettings {
+    display:block !important; width:100% !important; min-width:0 !important;
+    box-sizing:border-box !important; padding:9px !important;
+  }
+  .bottom-navigation #settingsScreen .field,
+  .bottom-navigation #settingsScreen .field input,
+  .bottom-navigation #settingsScreen .field select,
+  .bottom-navigation #settingsScreen .field textarea {
+    max-width:100% !important; min-width:0 !important; box-sizing:border-box !important;
+  }
+}
+</style>
+
 
 </head>
 <body>
