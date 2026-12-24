@@ -5363,6 +5363,130 @@ body.import-dialog-open{overflow:hidden;}
   }
 }
 </style>
+
+<style id="desktop-v5-single-sidebar">
+/* One navigation/settings sidebar; bill preview remains the primary workspace. */
+@media (min-width: 900px) {
+  body.has-split-workspace .app-shell {
+    margin-left: var(--desktop-rail, 232px) !important;
+    width: calc(100% - var(--desktop-rail, 232px)) !important;
+    max-width: none !important;
+    padding: 14px 18px 18px !important;
+  }
+  body.has-split-workspace .main-workspace {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+  body.has-split-workspace #billsScreen {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: calc(100dvh - 28px) !important;
+    max-height: calc(100dvh - 28px) !important;
+    overflow: hidden !important;
+  }
+  body.has-split-workspace #billsScreen .bill-preview-shell,
+  body.has-split-workspace #billsScreen .bill-preview-viewport {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: auto !important;
+  }
+  body.has-split-workspace #settingsScreen {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    max-height: min(58vh, 680px) !important;
+    overflow: auto !important;
+    padding: 8px 12px 12px !important;
+    border-top: 1px solid #e5eaf0 !important;
+  }
+  body.has-split-workspace #settingsScreen .screen-heading {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 6 !important;
+    background: #fff !important;
+    margin: 0 0 8px !important;
+    padding: 8px 0 !important;
+  }
+  body.has-split-workspace #settingsScreen > .control-section {
+    width: 100% !important;
+    margin: 0 0 8px !important;
+  }
+  body.has-split-workspace #settingsScreen .section-content { padding: 9px !important; }
+  body.has-split-workspace .bottom-navigation {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 7px !important;
+    width: var(--desktop-rail, 232px) !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    overflow: hidden !important;
+    padding: 104px 12px 16px !important;
+  }
+  body.has-split-workspace .bottom-navigation #settingsScreen {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow-y: auto !important;
+  }
+  body.has-split-workspace #settingsScreen .control-section summary { gap: 7px !important; }
+  body.has-split-workspace.settings-panel-collapsed .bottom-navigation #settingsScreen { display: none !important; }
+  .mobile-nav-toggle,.mobile-nav-backdrop { display:none !important; }
+}
+@media (max-width: 899px) {
+  .mobile-nav-toggle {
+    display: grid !important; place-items: center; position: fixed;
+    z-index: 1202; top: max(12px,env(safe-area-inset-top)); left: 12px;
+    width: 42px; height: 42px; border: 1px solid #d8e2ed; border-radius: 11px;
+    background: #fff; color: #1d3550; font-size: 21px;
+    box-shadow: 0 3px 12px rgba(20,40,70,.12);
+  }
+  .mobile-nav-backdrop {
+    display: block; position: fixed; inset: 0; z-index: 1198;
+    background: rgba(15,23,42,.38); opacity: 0; visibility: hidden;
+    transition: opacity .18s ease,visibility .18s ease;
+  }
+  .bottom-navigation {
+    position: fixed !important; z-index: 1200 !important;
+    top: 0 !important; bottom: 0 !important; left: 0 !important;
+    right: auto !important; width: min(88vw,340px) !important;
+    height: 100dvh !important; max-height: 100dvh !important;
+    transform: translateX(-105%) !important; visibility: hidden !important;
+    pointer-events: none !important; display: flex !important;
+    flex-direction: column !important; align-items: stretch !important;
+    justify-content: flex-start !important; gap: 8px !important;
+    padding: max(76px,calc(env(safe-area-inset-top) + 66px)) 12px 16px !important;
+    overflow-y: auto !important; border-radius: 0 16px 16px 0 !important;
+    background: #fff !important; box-shadow: 8px 0 28px rgba(15,23,42,.18) !important;
+    transition: transform .2s ease,visibility .2s ease !important;
+  }
+  body.mobile-nav-open .bottom-navigation {
+    transform: translateX(0) !important; visibility: visible !important;
+    pointer-events: auto !important;
+  }
+  body.mobile-nav-open .mobile-nav-backdrop { opacity: 1; visibility: visible; }
+  body.mobile-nav-open .bottom-navigation #settingsScreen {
+    display: block !important; position: static !important; width: 100% !important;
+    max-height: none !important; overflow: visible !important; padding: 8px 0 !important;
+  }
+  body.mobile-nav-open .bottom-navigation #settingsScreen .screen-heading { display:flex !important; }
+  body.mobile-nav-open .bottom-navigation #settingsScreen > .control-section {
+    width: 100% !important; margin: 0 0 8px !important;
+  }
+  .bottom-navigation .nav-print-button {
+    width: 100% !important; height: 46px !important; margin: 4px 0 !important;
+    border: 0 !important; border-radius: 10px !important;
+  }
+  .bottom-navigation a { flex-direction: row !important; justify-content:flex-start !important; min-height:44px !important; }
+}
+</style>
 </head>
 <body>
 <header class="app-header">
@@ -5372,7 +5496,9 @@ body.import-dialog-open{overflow:hidden;}
 <p>Create, preview and print student fee bills</p>
 </div>
 </div>
-</header><div class="quick-settings-backdrop" hidden="" id="quickSettingsModal">
+</header>
+<button aria-label="Open navigation and settings" class="mobile-nav-toggle" id="mobileNavToggle" type="button">☰</button><div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
+<div class="quick-settings-backdrop" hidden="" id="quickSettingsModal">
 <section aria-labelledby="quickSettingsTitle" aria-modal="true" class="quick-settings-dialog" role="dialog">
 <header class="quick-settings-header">
 <div><h2 id="quickSettingsTitle">Quick settings</h2><p>Frequently used bill options</p></div>
@@ -5410,40 +5536,7 @@ body.import-dialog-open{overflow:hidden;}
 <div aria-label="Scrollable demand bill preview" class="bill-preview-viewport" id="billPreviewViewport" role="region" tabindex="0">
 <main aria-label="Demand bill preview" class="pages" id="pages"></main>
 </div>
-</div></section><section class="screen-panel" data-screen="settings" hidden="True" id="settingsScreen"><div class="screen-heading"><div><h2>Settings</h2><p>Configure bill generation, imports, fees and school details.</p></div><button class="secondary settings-panel-toggle" id="collapseSettingsPanelBtn" type="button" aria-expanded="true">Collapse</button></div><details class="control-section" id="bill-setup-section" open="">
-<summary><span class="section-icon">00</span><span class="section-summary-text"><strong>Bill setup</strong><small>Dates used on every generated bill</small></span><span aria-hidden="true" class="section-chevron">⌄</span></summary>
-<div class="section-content">
-<div class="bill-dates-heading"><strong>Bill Month</strong><label class="billing-month-field"><input aria-label="Bill Month" id="billingMonth" type="month"/></label></div><div class="bill-dates" id="billDates">
-<div class="field"><label for="dueDate">Due Date</label><input id="dueDate" type="date"/></div>
-<div class="field"><label for="billDate">Bill Date</label><input id="billDate" type="date"/></div>
-</div>
-</div>
-</details><details class="control-section import-section" id="import-section">
-<summary>
-<span class="section-icon">01</span>
-<span class="section-summary-text"><strong>CSV template</strong><small>Download a sample file with the required student-bill columns</small></span>
-<span aria-hidden="true" class="section-chevron">⌄</span>
-</summary>
-<div class="section-content">
-<div class="import-secondary-actions">
-<button class="secondary" id="sampleBtn" type="button">Download CSV template</button>
-</div>
-<input accept=".xlsx,.xls,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" id="csvFile" type="file" hidden/>
-<button id="clearBtn" type="button" hidden disabled></button>
-</div>
-</details><details class="control-section" id="fee-section">
-<summary>
-<span class="section-icon">02</span>
-<span class="section-summary-text"><strong>Fee configuration</strong><small>Bill item names, additional items and amount display</small></span>
-<span aria-hidden="true" class="section-chevron">⌄</span>
-</summary>
-<div class="section-content fee-settings-content"><section aria-labelledby="billItemEditorTitle" class="bill-item-editor">
-<div class="bill-item-editor-heading">
-<div><strong id="billItemEditorTitle">Existing bill items</strong>
-<small>Change the names printed on bills. Imported column values remain unchanged.</small></div>
-</div>
-<div class="bill-item-label-rows" id="billItemLabelRows"></div>
-</section>
+</div></section>
 <div class="field">
 <label for="emptyAmountMode">Blank fee cells</label>
 <select id="emptyAmountMode">
@@ -5595,7 +5688,40 @@ body.import-dialog-open{overflow:hidden;}
 <a aria-current="page" data-screen-link="bills" href="#bills"><span aria-hidden="true" class="nav-icon">▤</span><span>Bills</span></a>
 <button aria-label="Print or save bills as PDF" class="nav-print-button" disabled="" id="bottomPrintBtn" type="button"><svg aria-hidden="true" fill="none" height="27" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24" width="27"><path d="M6 9V3h12v6"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><path d="M6 14h12v7H6z"></path><path d="M18 12h.01"></path></svg></button>
 <a data-screen-link="settings" href="#settings"><span aria-hidden="true" class="nav-icon">⚙</span><span>Settings</span></a>
-</nav><button aria-hidden="true" class="print-button-proxy" disabled="" hidden="True" id="printBtn" tabindex="-1" type="button">Print / Save PDF</button></div>
+<section class="screen-panel" data-screen="settings" hidden="True" id="settingsScreen"><div class="screen-heading"><div><h2>Settings</h2><p>Configure bill generation, imports, fees and school details.</p></div><button class="secondary settings-panel-toggle" id="collapseSettingsPanelBtn" type="button" aria-expanded="true">Collapse</button></div><details class="control-section" id="bill-setup-section" open="">
+<summary><span class="section-icon">00</span><span class="section-summary-text"><strong>Bill setup</strong><small>Dates used on every generated bill</small></span><span aria-hidden="true" class="section-chevron">⌄</span></summary>
+<div class="section-content">
+<div class="bill-dates-heading"><strong>Bill Month</strong><label class="billing-month-field"><input aria-label="Bill Month" id="billingMonth" type="month"/></label></div><div class="bill-dates" id="billDates">
+<div class="field"><label for="dueDate">Due Date</label><input id="dueDate" type="date"/></div>
+<div class="field"><label for="billDate">Bill Date</label><input id="billDate" type="date"/></div>
+</div>
+</div>
+</details><details class="control-section import-section" id="import-section">
+<summary>
+<span class="section-icon">01</span>
+<span class="section-summary-text"><strong>CSV template</strong><small>Download a sample file with the required student-bill columns</small></span>
+<span aria-hidden="true" class="section-chevron">⌄</span>
+</summary>
+<div class="section-content">
+<div class="import-secondary-actions">
+<button class="secondary" id="sampleBtn" type="button">Download CSV template</button>
+</div>
+<input accept=".xlsx,.xls,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" id="csvFile" type="file" hidden/>
+<button id="clearBtn" type="button" hidden disabled></button>
+</div>
+</details><details class="control-section" id="fee-section">
+<summary>
+<span class="section-icon">02</span>
+<span class="section-summary-text"><strong>Fee configuration</strong><small>Bill item names, additional items and amount display</small></span>
+<span aria-hidden="true" class="section-chevron">⌄</span>
+</summary>
+<div class="section-content fee-settings-content"><section aria-labelledby="billItemEditorTitle" class="bill-item-editor">
+<div class="bill-item-editor-heading">
+<div><strong id="billItemEditorTitle">Existing bill items</strong>
+<small>Change the names printed on bills. Imported column values remain unchanged.</small></div>
+</div>
+<div class="bill-item-label-rows" id="billItemLabelRows"></div>
+</section></nav><button aria-hidden="true" class="print-button-proxy" disabled="" hidden="True" id="printBtn" tabindex="-1" type="button">Print / Save PDF</button></div>
 <div aria-labelledby="importWizardTitle" aria-modal="true" class="import-overlay" id="importWizard" role="dialog">
 <div class="import-dialog">
 <header class="import-dialog-header">
@@ -7334,17 +7460,17 @@ body.import-dialog-open{overflow:hidden;}
   function activateScreen(screen, { updateUrl = false } = {}) {
     const active = validScreens.has(screen) ? screen : "bills";
     activeWorkspaceScreen = active;
-    if (active === "settings") settingsPanelCollapsed = false;
-
-    const desktopSettingsMode = desktopSplitQuery.matches && active === "settings";
+    const isDesktop = desktopSplitQuery.matches;
+    const desktopSettingsMode = isDesktop && active === "settings";
+    const mobileSettingsOpen = !isDesktop && active === "settings";
     const showSettingsPanel = desktopSettingsMode && !settingsPanelCollapsed;
 
     screens.forEach(panel => {
       const isBills = panel.dataset.screen === "bills";
       const isSettings = panel.dataset.screen === "settings";
       const visible = isBills
-        ? (active === "bills" || desktopSettingsMode)
-        : (active === "settings" && (!desktopSplitQuery.matches || showSettingsPanel));
+        ? (active === "bills" || desktopSettingsMode || mobileSettingsOpen)
+        : (active === "settings" && (isDesktop ? showSettingsPanel : mobileSettingsOpen));
       panel.hidden = !visible;
       panel.classList.toggle("is-active", panel.dataset.screen === active);
       panel.classList.toggle("is-settings-side-panel", showSettingsPanel && isSettings);
@@ -7352,12 +7478,13 @@ body.import-dialog-open{overflow:hidden;}
 
     document.body.classList.toggle("has-split-workspace", desktopSettingsMode);
     document.body.classList.toggle("settings-panel-collapsed", desktopSettingsMode && settingsPanelCollapsed);
+    document.body.classList.toggle("mobile-nav-open", mobileSettingsOpen);
 
     const collapseButton = $("collapseSettingsPanelBtn");
     if (collapseButton) {
-      collapseButton.setAttribute("aria-expanded", String(showSettingsPanel));
-      collapseButton.setAttribute("aria-label", showSettingsPanel ? "Collapse settings panel" : "Expand settings panel");
-      collapseButton.textContent = showSettingsPanel ? "Collapse" : "Settings";
+      collapseButton.setAttribute("aria-expanded", String(showSettingsPanel || mobileSettingsOpen));
+      collapseButton.setAttribute("aria-label", "Close settings");
+      collapseButton.textContent = isDesktop ? (showSettingsPanel ? "Collapse" : "Expand") : "Close";
     }
 
     screenLinks.forEach(link => {
@@ -7369,6 +7496,22 @@ body.import-dialog-open{overflow:hidden;}
     }
   }
 
+  $("collapseSettingsPanelBtn")?.addEventListener("click", () => {
+    if (!desktopSplitQuery.matches) {
+      activateScreen("bills", { updateUrl: true });
+      return;
+    }
+    settingsPanelCollapsed = !settingsPanelCollapsed;
+    activateScreen("settings");
+  });
+
+  $("mobileNavToggle")?.addEventListener("click", () => {
+    document.body.classList.toggle("mobile-nav-open");
+  });
+  $("mobileNavBackdrop")?.addEventListener("click", () => {
+    document.body.classList.remove("mobile-nav-open");
+    activateScreen("bills");
+  });
   const handleWorkspaceResize = () => activateScreen(activeWorkspaceScreen);
   if (typeof desktopSplitQuery.addEventListener === "function") {
     desktopSplitQuery.addEventListener("change", handleWorkspaceResize);
